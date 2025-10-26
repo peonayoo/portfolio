@@ -211,12 +211,138 @@ body {
     position: relative;
 }
 
-/* 도라에몽 캐릭터 CSS */
-.doraemon-character {
+/* 디자이너 워크스페이스 CSS */
+.designer-workspace {
     position: relative;
+    width: 300px;
+    height: 300px;
+    transform: scale(1.1);
+}
+
+/* 디자인 도구들 */
+.design-tools {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.tool {
+    position: absolute;
+    animation: float 3s ease-in-out infinite;
+}
+
+.tool:nth-child(1) { animation-delay: 0s; }
+.tool:nth-child(2) { animation-delay: 0.5s; }
+.tool:nth-child(3) { animation-delay: 1s; }
+.tool:nth-child(4) { animation-delay: 1.5s; }
+
+/* 팔레트 */
+.palette {
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.palette-colors {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+}
+
+.color {
+    border-radius: 2px;
+}
+
+.color-1 { background: #ff6b6b; }
+.color-2 { background: #4ecdc4; }
+.color-3 { background: #45b7d1; }
+.color-4 { background: #f9ca24; }
+
+/* 연필 */
+.pencil {
+    top: 60px;
+    left: 10px;
+    width: 30px;
+    height: 4px;
+    background: linear-gradient(90deg, #ffd700 0%, #ff6b6b 100%);
+    border-radius: 2px;
+    transform: rotate(45deg);
+}
+
+/* 자 */
+.ruler {
+    bottom: 40px;
+    left: 20px;
+    width: 50px;
+    height: 3px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    transform: rotate(-30deg);
+}
+
+.ruler::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background: repeating-linear-gradient(
+        90deg,
+        #333 0px,
+        #333 2px,
+        transparent 2px,
+        transparent 8px
+    );
+    border-radius: 2px;
+}
+
+/* 붓 */
+.brush {
+    bottom: 20px;
+    right: 30px;
+    width: 25px;
+    height: 25px;
+    background: #8b4513;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(30deg);
+}
+
+.brush::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 15px;
+    background: #ffd700;
+    border-radius: 1px;
+}
+
+/* 도라에몽 디자이너 버전 */
+.doraemon-designer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 200px;
     height: 200px;
-    transform: scale(1.2);
+    z-index: 2;
 }
 
 .doraemon-head {
@@ -380,6 +506,121 @@ body {
     border-radius: 1px;
 }
 
+/* 디자이너 안경 */
+.designer-glasses {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 40px;
+    border: 3px solid #2C5AA0;
+    border-radius: 50%;
+    background: transparent;
+    z-index: 3;
+}
+
+.designer-glasses::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 35px;
+    height: 35px;
+    border: 3px solid #2C5AA0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.designer-glasses::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35px;
+    height: 35px;
+    border: 3px solid #2C5AA0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 디자인 요소들 */
+.design-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.element {
+    position: absolute;
+    opacity: 0.6;
+    animation: rotate 4s linear infinite;
+}
+
+.element:nth-child(1) { animation-delay: 0s; }
+.element:nth-child(2) { animation-delay: 1s; }
+.element:nth-child(3) { animation-delay: 2s; }
+.element:nth-child(4) { animation-delay: 3s; }
+
+.circle {
+    top: 10px;
+    left: 10px;
+    width: 20px;
+    height: 20px;
+    background: #ff6b6b;
+    border-radius: 50%;
+}
+
+.square {
+    top: 20px;
+    right: 10px;
+    width: 15px;
+    height: 15px;
+    background: #4ecdc4;
+    transform: rotate(45deg);
+}
+
+.triangle {
+    bottom: 20px;
+    left: 10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 18px solid #f9ca24;
+}
+
+.line {
+    bottom: 10px;
+    right: 20px;
+    width: 25px;
+    height: 3px;
+    background: #45b7d1;
+    transform: rotate(30deg);
+}
+
+/* 애니메이션 */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
 /* 섹션 공통 스타일 */
 section {
     padding: 80px 0;
@@ -455,12 +696,97 @@ section {
 
 .project-image {
     height: 200px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* UX 카드 1: 반응형 디자인 */
+.ux-card-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.ux-card-1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="20" width="20" height="30" fill="rgba(255,255,255,0.1)" rx="2"/><rect x="40" y="15" width="25" height="40" fill="rgba(255,255,255,0.1)" rx="3"/><rect x="75" y="25" width="15" height="25" fill="rgba(255,255,255,0.1)" rx="2"/></svg>');
+    background-size: 80px;
+    opacity: 0.3;
+}
+
+/* UX 카드 2: 소셜 플랫폼 */
+.ux-card-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.ux-card-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="30" r="8" fill="rgba(255,255,255,0.2)"/><circle cx="50" cy="25" r="10" fill="rgba(255,255,255,0.2)"/><circle cx="75" cy="35" r="6" fill="rgba(255,255,255,0.2)"/><path d="M20 60 Q30 50 40 60 Q50 70 60 60 Q70 50 80 60" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/></svg>');
+    background-size: 100px;
+    opacity: 0.4;
+}
+
+/* UX 카드 3: 데이터 대시보드 */
+.ux-card-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.ux-card-3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="40" width="15" height="30" fill="rgba(255,255,255,0.2)"/><rect x="30" y="30" width="15" height="40" fill="rgba(255,255,255,0.2)"/><rect x="50" y="35" width="15" height="35" fill="rgba(255,255,255,0.2)"/><rect x="70" y="25" width="15" height="45" fill="rgba(255,255,255,0.2)"/><circle cx="50" cy="20" r="8" fill="rgba(255,255,255,0.3)"/></svg>');
+    background-size: 80px;
+    opacity: 0.3;
+}
+
+.ux-icon {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
+}
+
+.ux-icon i {
+    font-size: 2.5rem;
     color: white;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+    animation: iconFloat 2s ease-in-out infinite;
+}
+
+.ux-icon i:nth-child(1) { animation-delay: 0s; }
+.ux-icon i:nth-child(2) { animation-delay: 0.3s; }
+.ux-icon i:nth-child(3) { animation-delay: 0.6s; }
+
+.ux-icon i:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .project-content {
@@ -666,8 +992,12 @@ section {
         font-size: 4rem;
     }
     
-    .doraemon-character {
-        transform: scale(1);
+    .designer-workspace {
+        transform: scale(0.8);
+    }
+    
+    .doraemon-designer {
+        transform: translate(-50%, -50%) scale(0.8);
     }
 
     .hero-buttons {
